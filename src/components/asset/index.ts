@@ -1,6 +1,7 @@
 // Auto-maintained component exports
 export { default as AssetFinanceHeader } from './AssetFinanceHeader.vue'
 export { default as AssetHeader } from './AssetHeader.vue'
+export { default as AssetIndicatorTypeCheckbox } from './AssetIndicatorTypeCheckbox.vue'
 export { default as AssetInputSelector } from './AssetInputSelector.vue'
 export { default as AssetInstantContrast } from './AssetInstantContrast.vue'
 export { default as AssetKindCheckbox } from './AssetKindCheckbox.vue'
@@ -21,4 +22,3 @@ export { default as AssetTimeSelector } from './AssetTimeSelector.vue'
 export { default as AssetTouchContrast } from './AssetTouchContrast.vue'
 export { default as AssetTradeSideTag } from './AssetTradeSideTag.vue'
 export { default as AssetWeightCheckbox } from './AssetWeightCheckbox.vue'
-export { default as IndicatorTypeCheckbox } from './IndicatorTypeCheckbox.vue'

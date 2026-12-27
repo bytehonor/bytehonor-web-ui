@@ -18,7 +18,7 @@
 import { ElCollapseTransition } from "element-plus";
 import "element-plus/es/components/collapse-transition/style/css";
 export default {
-  name: "LayoutMutex",
+  name: "ByteLayoutMutex",
   components: { ElCollapseTransition },
   props: {
     mutex: {

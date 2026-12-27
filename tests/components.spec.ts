@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
-import ByteUI, { AssetTouchContrast, AssetTradeSideTag, ByteButton, ByteCheckbox, LayoutCollapse } from '../src'
+import ByteUI, { AssetTouchContrast, AssetTradeSideTag, ByteButton, ByteCheckbox, ByteLayoutCollapse } from '../src'
 
 describe('ByteButton', () => {
   it('renders slot content and emits click once', async () => {
@@ -36,9 +36,9 @@ describe('ByteUI plugin', () => {
   })
 })
 
-describe('LayoutCollapse', () => {
+describe('ByteLayoutCollapse', () => {
   it('renders slot content when show is true', () => {
-    const wrapper = mount(LayoutCollapse, {
+    const wrapper = mount(ByteLayoutCollapse, {
       props: { show: true },
       slots: { default: '<div class="content">内容</div>' },
     })

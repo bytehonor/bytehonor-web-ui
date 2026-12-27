@@ -12,7 +12,7 @@
 import { ElCollapseTransition } from "element-plus";
 import "element-plus/es/components/collapse-transition/style/css";
 export default {
-  name: "LayoutCollapse",
+  name: "ByteLayoutCollapse",
   components: { ElCollapseTransition },
   props: {
     show: {

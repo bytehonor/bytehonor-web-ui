@@ -1,41 +1,41 @@
 <template>
-  <div id="LoaderSmooth">
+  <div id="ByteLoaderSmooth">
     <div class="z-0 m-h-28">
-      <LayoutCollapse :show="ready">
-        <LayoutCollapse :show="total == 0">
+      <ByteLayoutCollapse :show="ready">
+        <ByteLayoutCollapse :show="total == 0">
           <div class="h-28 flex justify-center items-center">
             <div class="p-4 text-xs font-medium text-slate-200"> 暂无数据 </div>
           </div>
-        </LayoutCollapse>
-        <LayoutCollapse :show="total > 0">
+        </ByteLayoutCollapse>
+        <ByteLayoutCollapse :show="total > 0">
           <slot></slot>
           <div class="h-12 flex justify-center items-center">
             <el-pagination size="small" layout="prev, pager, next" :total="total" :page-size="limit" :pager-count="5"
               @current-change="onCurrentChange"></el-pagination>
           </div>
-        </LayoutCollapse>
-      </LayoutCollapse>
+        </ByteLayoutCollapse>
+      </ByteLayoutCollapse>
     </div>
 
-    <LayoutFade :show="loading || !loaded">
+    <ByteLayoutFade :show="loading || !loaded">
       <div class="fixed inset-x-0 top-16 h-dvh z-10">
         <div class="h-28 flex justify-center items-center">
-          <LoaderSpin />
+          <ByteLoaderSpin />
         </div>
       </div>
-    </LayoutFade>
+    </ByteLayoutFade>
   </div>
 </template>
 
 <script lang="ts">
-import LayoutCollapse from "./LayoutCollapse.vue";
-import LayoutFade from "./LayoutFade.vue";
-import LoaderSpin from "./LoaderSpin.vue";
+import ByteLayoutCollapse from "./ByteLayoutCollapse.vue";
+import ByteLayoutFade from "./ByteLayoutFade.vue";
+import ByteLoaderSpin from "./ByteLoaderSpin.vue";
 import { ElPagination } from "element-plus";
 import "element-plus/es/components/pagination/style/css";
 export default {
-  name: "LoaderSmooth",
-  components: { LayoutCollapse, LayoutFade, LoaderSpin, ElPagination },
+  name: "ByteLoaderSmooth",
+  components: { ByteLayoutCollapse, ByteLayoutFade, ByteLoaderSpin, ElPagination },
   emits: ['change'],
     props: {
     loading: {

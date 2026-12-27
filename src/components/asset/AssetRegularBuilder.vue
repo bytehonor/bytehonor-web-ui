@@ -1,11 +1,11 @@
 <template>
   <div>
-    <LayoutCollapse :show="labels.length > 0">
+    <ByteLayoutCollapse :show="labels.length > 0">
       <div class="pb-2 text-left text-xs font-medium text-orange-600">
         {{ displayName }}
       </div>
-    </LayoutCollapse>
-    <LayoutCollapse :show="show">
+    </ByteLayoutCollapse>
+    <ByteLayoutCollapse :show="show">
       <div class="pb-4 text-left">
         <div class="py-4 rounded-sm bg-slate-50">
           <div class="px-2 pb-4 grid grid-cols-10 gap-1 items-center">
@@ -28,7 +28,7 @@
             </div>
           </div>
 
-          <LayoutCollapse :show="showState">
+          <ByteLayoutCollapse :show="showState">
             <div class="px-2">
               <div class="flex flex-wrap gap-2 text-xs h-32 overflow-y-auto">
                 <div v-for="option in options" :key="option.key">
@@ -44,9 +44,9 @@
                 <div class="text-xs text-slate-400"> 单选 , 共 {{ options.length }} 种 </div>
               </div>
             </div>
-          </LayoutCollapse>
+          </ByteLayoutCollapse>
 
-          <LayoutCollapse :show="showLogic">
+          <ByteLayoutCollapse :show="showLogic">
             <div class="px-2">
               <div class="grid grid-cols-3 gap-4 text-xs h-16 overflow-y-auto">
                 <div class="p-1" v-for="option in logics" :key="option.key">
@@ -62,9 +62,9 @@
                 <div class="text-xs text-slate-400"> 单选 , 共 {{ logics.length }} 种 </div>
               </div>
             </div>
-          </LayoutCollapse>
+          </ByteLayoutCollapse>
 
-          <LayoutCollapse :show="!showState && !showLogic">
+          <ByteLayoutCollapse :show="!showState && !showLogic">
             <div class="grid grid-cols-2 items-center">
               <div class="text-xs text-center text-slate-300"> 记得点增加 </div>
               <div class="flex justify-around">
@@ -72,25 +72,25 @@
                 <ByteButton size="small" @click="onAddRegular"> 增 加 </ByteButton>
               </div>
             </div>
-          </LayoutCollapse>
+          </ByteLayoutCollapse>
         </div>
       </div>
-    </LayoutCollapse>
+    </ByteLayoutCollapse>
 
   </div>
 </template>
 
 <script lang="ts">
 import type { PropType } from "vue";
-import ByteButton from "../element/ByteButton.vue";
-import ByteSelectorOption from "../element/ByteSelectorOption.vue";
-import LayoutCollapse from "../element/LayoutCollapse.vue";
+import ByteButton from "../byte/ByteButton.vue";
+import ByteSelectorOption from "../byte/ByteSelectorOption.vue";
+import ByteLayoutCollapse from "../byte/ByteLayoutCollapse.vue";
 import Messager from "../../utils/messager";
 
 export default {
   name: "AssetRegularBuilder",
   emits: ['change'],
-  components: { ByteButton, ByteSelectorOption, LayoutCollapse },
+  components: { ByteButton, ByteSelectorOption, ByteLayoutCollapse },
   props: {
     type: {
       type: String,

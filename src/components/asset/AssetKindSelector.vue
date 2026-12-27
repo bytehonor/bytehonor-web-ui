@@ -5,7 +5,7 @@
 </template>
 
 <script lang="ts">
-import ByteChooser from "../element/ByteChooser.vue";
+import ByteChooser from "../byte/ByteChooser.vue";
 export default {
   name: "AssetKindSelector",
   components: { ByteChooser },

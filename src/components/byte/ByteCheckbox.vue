@@ -9,7 +9,7 @@
       </div>
     </div>
 
-    <LayoutCollapse :show="ready">
+    <ByteLayoutCollapse :show="ready">
       <div class="pt-4">
         <div class="checkbox-option-container">
           <div class="grid overflow-y-auto text-sm" :class="gridCss">
@@ -19,18 +19,18 @@
           </div>
         </div>
       </div>
-    </LayoutCollapse>
+    </ByteLayoutCollapse>
   </div>
 </template>
 
 <script lang="ts">
 import type { PropType } from "vue";
 import ByteCheckboxOption from "./ByteCheckboxOption.vue";
-import LayoutCollapse from "./LayoutCollapse.vue";
+import ByteLayoutCollapse from "./ByteLayoutCollapse.vue";
 export default {
   name: "ByteCheckbox",
   emits: ['change'],
-  components: { ByteCheckboxOption, LayoutCollapse },
+  components: { ByteCheckboxOption, ByteLayoutCollapse },
   props: {
     options: {
       type: Array as PropType<any[]>,

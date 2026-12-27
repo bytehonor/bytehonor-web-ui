@@ -25,7 +25,7 @@
 <script lang="ts">
 import type { PropType } from "vue";
 export default {
-  name: "SheetAction",
+  name: "ByteSheetAction",
   emits: ['update:show', 'select'],
   props: {
     cancelable: {

@@ -23,7 +23,7 @@
 // https://blog.csdn.net/weixin_45046532/article/details/133877233
 // https://blog.csdn.net/a715167986/article/details/103615294
 export default {
-  name: 'SheetBottom',
+  name: 'ByteSheetBottom',
   emits: ['dismiss'],
   components: {},
   props: {

@@ -6,7 +6,7 @@
 
 <script lang="ts">
 import type { PropType } from "vue";
-import ByteChooser from "../element/ByteChooser.vue";
+import ByteChooser from "../byte/ByteChooser.vue";
 export default {
   name: "AssetScaleSelector",
   components: { ByteChooser },

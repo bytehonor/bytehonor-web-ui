@@ -10,7 +10,7 @@
 
 <script lang="ts">
 export default {
-  name: "SheetMenuItem",
+  name: "ByteSheetMenuItem",
   emits: ['click'],
   components: {
   },

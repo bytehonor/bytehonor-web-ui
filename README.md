@@ -2,7 +2,7 @@
 
 `@bytehonor/web-ui`：Bytehonor 前端共享 UI 组件库（Vue 3 + Element Plus + Tailwind CSS 4）。
 
-当前处于 `0.1.x` 基础建设阶段，已迁移两个 web 应用共有的 57 个组件：`components/element` 基础组件 34 个、`components/asset` 资产展示与选择组件 23 个。
+当前版本 `0.2.0`，包含 57 个共享组件：`components/byte` 通用基础组件 34 个、`components/asset` 金融资产领域组件 23 个。
 
 ## 环境要求
 
@@ -24,8 +24,8 @@ npm run build        # 构建 dist/index.js + dist/style.css + 类型声明
 ```
 src/
   components/
-    element/          # 基础组件（Byte* / Layout* / Loader* / Sheet*）
-    asset/            # 资产展示与选择组件（Asset*）
+    byte/             # 通用基础组件，统一 Byte* 前缀（含 ByteLayout* / ByteLoader* / ByteSheet*）
+    asset/            # 金融资产领域组件，统一 Asset* 前缀
     index.ts
   utils/
     format.ts         # UI 内部展示用日期格式化
@@ -39,6 +39,20 @@ playground/           # 本地预览，不参与打包发布
 scripts/postbuild.mjs # 构建后清理 d.ts 中的 CSS 导入
 tests/                # 组件单元测试
 ```
+
+## 命名规范
+
+- 通用基础组件放在 `src/components/byte/`，统一 `Byte<类别><功能>` 命名，例如 `ByteLayoutCollapse`、`ByteLoaderSmooth`、`ByteSheetBottom`
+- 金融资产领域组件放在 `src/components/asset/`，统一 `Asset*` 命名，例如 `AssetProfileHeader`、`AssetIndicatorTypeCheckbox`
+- 文件名、导出名、组件 `name` 三者保持一致；模板中使用 PascalCase 标签
+- `0.2.0` 将原 `Layout*`、`Loader*`、`Sheet*` 统一归入 `Byte*`，并将 `IndicatorTypeCheckbox` 改为 `AssetIndicatorTypeCheckbox`
+
+| 0.1.0 | 0.2.0 |
+| --- | --- |
+| `LayoutCollapse` / `LayoutFade` / `LayoutMutex` / `LayoutShadow` / `LayoutZoomTop` | `ByteLayoutCollapse` / `ByteLayoutFade` / `ByteLayoutMutex` / `ByteLayoutShadow` / `ByteLayoutZoomTop` |
+| `LoaderCollapse` / `LoaderElegant` / `LoaderSmooth` / `LoaderSpin` | `ByteLoaderCollapse` / `ByteLoaderElegant` / `ByteLoaderSmooth` / `ByteLoaderSpin` |
+| `SheetAction` / `SheetBottom` / `SheetMenu` / `SheetMenuItem` | `ByteSheetAction` / `ByteSheetBottom` / `ByteSheetMenu` / `ByteSheetMenuItem` |
+| `IndicatorTypeCheckbox` | `AssetIndicatorTypeCheckbox` |
 
 ## 使用方式
 
@@ -54,7 +68,7 @@ import App from './App.vue'
 createApp(App).use(ByteUI).mount('#app')
 ```
 
-`ByteUI` 会把全部组件注册到全局，页面里可直接使用 `<ByteButton>`、`<LayoutCollapse>` 等。
+`ByteUI` 会把全部组件注册到全局，页面里可直接使用 `<ByteButton>`、`<ByteLayoutCollapse>` 等。
 
 ### 2. 按需导入
 

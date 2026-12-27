@@ -5,7 +5,7 @@
 </template>
 
 <script lang="ts">
-import ByteSelector from "../element/ByteSelector.vue";
+import ByteSelector from "../byte/ByteSelector.vue";
 export default {
   name: "AssetSideSelector",
   emits: ['change'],

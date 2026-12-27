@@ -9,7 +9,7 @@
       </div>
     </div>
 
-    <LayoutCollapse :show="ready">
+    <ByteLayoutCollapse :show="ready">
       <div class="py-4">
         <div class="selector-option-container">
           <div class="h-28 overflow-y-auto text-sm">
@@ -24,7 +24,7 @@
           </div>
         </div>
       </div>
-    </LayoutCollapse>
+    </ByteLayoutCollapse>
   </div>
 </template>
 
@@ -32,11 +32,11 @@
 import type { PropType } from "vue";
 import ByteButton from "./ByteButton.vue";
 import ByteSelectorOption from "./ByteSelectorOption.vue";
-import LayoutCollapse from "./LayoutCollapse.vue";
+import ByteLayoutCollapse from "./ByteLayoutCollapse.vue";
 export default {
   name: "ByteSelector",
   emits: ['change'],
-  components: { ByteButton, ByteSelectorOption, LayoutCollapse },
+  components: { ByteButton, ByteSelectorOption, ByteLayoutCollapse },
   props: {
     options: {
       type: Array as PropType<any[]>,

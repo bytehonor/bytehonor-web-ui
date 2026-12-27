@@ -8,7 +8,7 @@
 
 <script lang="ts">
 export default {
-  name: "LayoutShadow",
+  name: "ByteLayoutShadow",
   emits: ['click'],
   props: {
     classes: {

@@ -23,15 +23,15 @@
     </section>
 
     <section class="mb-8 space-y-3">
-      <ByteTitleLeft>LayoutCollapse</ByteTitleLeft>
+      <ByteTitleLeft>ByteLayoutCollapse</ByteTitleLeft>
       <ByteButton size="small" @click="showCollapse = !showCollapse">
         {{ showCollapse ? '收起' : '展开' }}
       </ByteButton>
-      <LayoutCollapse :show="showCollapse">
+      <ByteLayoutCollapse :show="showCollapse">
         <div class="mt-2 rounded-sm bg-sky-50 p-4 text-sm text-slate-600">
-          LayoutCollapse 通过 el-collapse-transition 提供高度过渡。
+          ByteLayoutCollapse 通过 el-collapse-transition 提供高度过渡。
         </div>
-      </LayoutCollapse>
+      </ByteLayoutCollapse>
     </section>
 
     <section class="mb-8 space-y-3">
@@ -73,18 +73,18 @@
     </section>
 
     <section class="mb-8 space-y-3">
-      <ByteTitleLeft>LoaderSmooth</ByteTitleLeft>
+      <ByteTitleLeft>ByteLoaderSmooth</ByteTitleLeft>
       <div class="flex items-center gap-3">
         <ByteButton size="small" @click="loading = !loading">
           {{ loading ? '结束加载' : '开始加载' }}
         </ByteButton>
         <span class="text-xs text-slate-400">loading = {{ loading }}</span>
       </div>
-      <LoaderSmooth :loading="loading" :total="12" :limit="5" @change="onPageChange">
+      <ByteLoaderSmooth :loading="loading" :total="12" :limit="5" @change="onPageChange">
         <div class="divide-y divide-slate-100 rounded-sm border border-slate-100">
           <div v-for="item in 5" :key="item" class="p-3 text-sm">列表内容 {{ item }}</div>
         </div>
-      </LoaderSmooth>
+      </ByteLoaderSmooth>
     </section>
   </div>
 </template>
@@ -101,8 +101,8 @@ import {
   ByteTitle,
   ByteTitleLeft,
   ByteTitleRemark,
-  LayoutCollapse,
-  LoaderSmooth,
+  ByteLayoutCollapse,
+  ByteLoaderSmooth,
 } from '../src'
 
 const clicks = ref(0)

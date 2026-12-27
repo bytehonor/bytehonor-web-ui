@@ -1,28 +1,28 @@
 <template>
-  <div id="LoaderElegant">
+  <div id="ByteLoaderElegant">
     <div class="z-0">
-      <LayoutCollapse :show="ready">
+      <ByteLayoutCollapse :show="ready">
         <slot></slot>
-      </LayoutCollapse>
+      </ByteLayoutCollapse>
     </div>
 
-    <LayoutFade :show="loading || !loaded">
+    <ByteLayoutFade :show="loading || !loaded">
       <div class="fixed inset-x-0 top-16 h-dvh z-10">
         <div class="h-28 flex justify-center items-center">
-          <LoaderSpin />
+          <ByteLoaderSpin />
         </div>
       </div>
-    </LayoutFade>
+    </ByteLayoutFade>
   </div>
 </template>
 
 <script lang="ts">
-import LayoutCollapse from "./LayoutCollapse.vue";
-import LayoutFade from "./LayoutFade.vue";
-import LoaderSpin from "./LoaderSpin.vue";
+import ByteLayoutCollapse from "./ByteLayoutCollapse.vue";
+import ByteLayoutFade from "./ByteLayoutFade.vue";
+import ByteLoaderSpin from "./ByteLoaderSpin.vue";
 export default {
-  name: "LoaderElegant",
-  components: { LayoutCollapse, LayoutFade, LoaderSpin },
+  name: "ByteLoaderElegant",
+  components: { ByteLayoutCollapse, ByteLayoutFade, ByteLoaderSpin },
   props: {
     loading: {
       type: Boolean,

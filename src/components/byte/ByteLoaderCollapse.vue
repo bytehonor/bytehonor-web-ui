@@ -1,38 +1,38 @@
 <template>
   <div>
-    <LayoutCollapse :show="!loading && loaded">
-      <LayoutFade :show="total > 0">
+    <ByteLayoutCollapse :show="!loading && loaded">
+      <ByteLayoutFade :show="total > 0">
         <slot></slot>
-      </LayoutFade>
-      <LayoutFade :show="total == 0">
+      </ByteLayoutFade>
+      <ByteLayoutFade :show="total == 0">
         <div class="h-32 flex justify-center items-center">
           <div class="p-4 text-xs text-slate-300"> 暂无数据 </div>
         </div>
-      </LayoutFade>
-      <LayoutFade :show="total > 0 && limit > 1">
+      </ByteLayoutFade>
+      <ByteLayoutFade :show="total > 0 && limit > 1">
         <el-pagination size="small" layout="prev, pager, next" :total="total" :page-size="limit" :pager-count="5"
           @current-change="onCurrentChange"></el-pagination>
-      </LayoutFade>
-    </LayoutCollapse>
+      </ByteLayoutFade>
+    </ByteLayoutCollapse>
 
-    <LayoutCollapse :show="loading || !loaded">
+    <ByteLayoutCollapse :show="loading || !loaded">
       <div class="h-32 flex justify-center items-center">
         <div class="p-4 text-xs text-sky-400"> 加载中 </div>
       </div>
-    </LayoutCollapse>
+    </ByteLayoutCollapse>
 
   </div>
 </template>
 
 <script lang="ts">
-import LayoutCollapse from "./LayoutCollapse.vue";
-import LayoutFade from "./LayoutFade.vue";
+import ByteLayoutCollapse from "./ByteLayoutCollapse.vue";
+import ByteLayoutFade from "./ByteLayoutFade.vue";
 import { ElPagination } from "element-plus";
 import "element-plus/es/components/pagination/style/css";
 export default {
-  name: "LoaderCollapse",
+  name: "ByteLoaderCollapse",
   emits: ['change'],
-  components: { LayoutCollapse, LayoutFade, ElPagination },
+  components: { ByteLayoutCollapse, ByteLayoutFade, ElPagination },
   props: {
     loading: {
       type: Boolean,

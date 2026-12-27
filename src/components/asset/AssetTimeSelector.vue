@@ -6,7 +6,7 @@
 
 <script lang="ts">
 import type { PropType } from "vue";
-import ByteSelector from "../element/ByteSelector.vue";
+import ByteSelector from "../byte/ByteSelector.vue";
 export default {
   name: "AssetTimeSelector",
   emits: ['change'],

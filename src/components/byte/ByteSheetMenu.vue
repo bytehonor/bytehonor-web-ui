@@ -15,7 +15,7 @@
             <div class="h-12 font-medium text-left px-2 text-gray-600">{{ title }}</div>
             <div class="grid grid-cols-3 gap-2">
               <div v-for="item in items" :key="item.key">
-                <SheetMenuItem :item="item" @click="onClickMenu" />
+                <ByteSheetMenuItem :item="item" @click="onClickMenu" />
               </div>
             </div>
             <div v-show="empty" class="py-4 text-xs text-slate-300">
@@ -29,11 +29,11 @@
 </template>
 <script lang="ts">
 import type { PropType } from "vue";
-import SheetMenuItem from "./SheetMenuItem.vue";
+import ByteSheetMenuItem from "./ByteSheetMenuItem.vue";
 export default {
-  name: 'SheetMenu',
+  name: 'ByteSheetMenu',
   emits: ['dismiss', 'click'],
-  components: { SheetMenuItem },
+  components: { ByteSheetMenuItem },
   props: {
     // 弹框的显示隐藏
     show: {

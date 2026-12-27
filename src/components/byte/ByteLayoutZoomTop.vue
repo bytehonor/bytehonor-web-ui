@@ -10,7 +10,7 @@
 
 <script lang="ts">
 export default {
-  name: "LayoutZoomTop",
+  name: "ByteLayoutZoomTop",
   components: {
   },
   props: {

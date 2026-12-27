@@ -7,16 +7,16 @@
         </div>
 
         <div class="col-span-2">
-          <LayoutZoomTop :show="type.length > 1 && type != 'bar'">
+          <ByteLayoutZoomTop :show="type.length > 1 && type != 'bar'">
             <div class="flex justify-center items-center h-10 border rounded-sm" @click="onClickNumber">
               <div class="text-center text-slate-600 "> {{ displayNumber }} </div>
             </div>
-          </LayoutZoomTop>
+          </ByteLayoutZoomTop>
         </div>
       </div>
     </div>
 
-    <LayoutCollapse :show="showType">
+    <ByteLayoutCollapse :show="showType">
       <div class="pb-4">
         <div class="selector-option-container">
           <div class="grid grid-cols-2 gap-2 text-sm h-32 overflow-y-auto">
@@ -35,9 +35,9 @@
           </div>
         </div>
       </div>
-    </LayoutCollapse>
+    </ByteLayoutCollapse>
 
-    <LayoutCollapse :show="showNumber">
+    <ByteLayoutCollapse :show="showNumber">
       <div class="pb-4">
         <div class="p-2 rounded-sm bg-slate-50">
           <div class="text-xs pb-4 w-1/4 mx-auto">
@@ -53,16 +53,16 @@
           </div>
         </div>
       </div>
-    </LayoutCollapse>
+    </ByteLayoutCollapse>
   </div>
 </template>
 
 <script lang="ts">
 import type { PropType } from "vue";
-import ByteButton from "../element/ByteButton.vue";
-import ByteSelectorOption from "../element/ByteSelectorOption.vue";
-import LayoutCollapse from "../element/LayoutCollapse.vue";
-import LayoutZoomTop from "../element/LayoutZoomTop.vue";
+import ByteButton from "../byte/ByteButton.vue";
+import ByteSelectorOption from "../byte/ByteSelectorOption.vue";
+import ByteLayoutCollapse from "../byte/ByteLayoutCollapse.vue";
+import ByteLayoutZoomTop from "../byte/ByteLayoutZoomTop.vue";
 const TYPE_PARAMS = {
   boll: [20, 2],
   cci: [14],
@@ -87,7 +87,7 @@ const TYPE_PARAMS = {
 export default {
   name: "AssetInputSelector",
   emits: ['change'],
-  components: { ByteButton, ByteSelectorOption, LayoutCollapse, LayoutZoomTop },
+  components: { ByteButton, ByteSelectorOption, ByteLayoutCollapse, ByteLayoutZoomTop },
   props: {
     which: {
       type: String,

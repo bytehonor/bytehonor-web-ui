@@ -6,9 +6,9 @@
 
 <script lang="ts">
 import type { PropType } from "vue";
-import ByteCheckbox from "../element/ByteCheckbox.vue";
+import ByteCheckbox from "../byte/ByteCheckbox.vue";
 export default {
-  name: "IndicatorTypeCheckbox",
+  name: "AssetIndicatorTypeCheckbox",
   components: { ByteCheckbox },
   emits: ['change'],
   props: {

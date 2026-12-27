@@ -10,7 +10,7 @@
 
 <script lang="ts">
 export default {
-  name: "LayoutFade",
+  name: "ByteLayoutFade",
   props: {
     show: {
       type: Boolean,

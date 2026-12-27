@@ -1,11 +1,11 @@
 <template>
   <div>
-    <LayoutCollapse :show="type.length > 0 && labels.length > 0">
+    <ByteLayoutCollapse :show="type.length > 0 && labels.length > 0">
       <div class="pb-2 text-left text-xs font-medium text-orange-600">
         {{ displayName }}
       </div>
-    </LayoutCollapse>
-    <LayoutCollapse :show="show">
+    </ByteLayoutCollapse>
+    <ByteLayoutCollapse :show="show">
       <div class="pb-4">
         <div class="checkbox-option-container">
           <div class="flex flex-wrap gap-2 text-xs h-32 overflow-y-auto">
@@ -23,18 +23,18 @@
           </div>
         </div>
       </div>
-    </LayoutCollapse>
+    </ByteLayoutCollapse>
   </div>
 </template>
 
 <script lang="ts">
 import type { PropType } from "vue";
-import ByteCheckboxOption from "../element/ByteCheckboxOption.vue";
-import LayoutCollapse from "../element/LayoutCollapse.vue";
+import ByteCheckboxOption from "../byte/ByteCheckboxOption.vue";
+import ByteLayoutCollapse from "../byte/ByteLayoutCollapse.vue";
 export default {
   name: "AssetStateSelector",
   emits: ['change'],
-  components: { ByteCheckboxOption, LayoutCollapse },
+  components: { ByteCheckboxOption, ByteLayoutCollapse },
   props: {
     type: {
       type: String,

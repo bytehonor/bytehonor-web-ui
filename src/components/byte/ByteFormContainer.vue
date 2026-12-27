@@ -1,7 +1,7 @@
 <template>
   <div class="w-full pb-8" :id="id">
     <div class="shadow-lg shadow-sky-100 rounded-sm">
-      <LayoutCollapse :show="!ready">
+      <ByteLayoutCollapse :show="!ready">
         <div class="text-base font-medium" @click="onFormReady">
           {{ title.length > 1 ? title : config.name }}
         </div>
@@ -10,9 +10,9 @@
             <i :class="config.icon"></i>
           </span>
         </div>
-      </LayoutCollapse>
+      </ByteLayoutCollapse>
 
-      <LayoutCollapse :show="ready">
+      <ByteLayoutCollapse :show="ready">
         <div class="form-px-inner">
           <div class="text-base font-medium">
             {{ config.name || "操作" }}
@@ -26,7 +26,7 @@
           </ByteButtonConfirm>
           <ByteButton @click="onFormReady"> 取消 </ByteButton>
         </div>
-      </LayoutCollapse>
+      </ByteLayoutCollapse>
     </div>
   </div>
 </template>
@@ -34,10 +34,10 @@
 <script lang="ts">
 import ByteButton from "./ByteButton.vue";
 import ByteButtonConfirm from "./ByteButtonConfirm.vue";
-import LayoutCollapse from "./LayoutCollapse.vue";
+import ByteLayoutCollapse from "./ByteLayoutCollapse.vue";
 export default {
   name: "ByteFormContainer",
-  components: { ByteButton, ByteButtonConfirm, LayoutCollapse },
+  components: { ByteButton, ByteButtonConfirm, ByteLayoutCollapse },
   emits: ['state', 'click'],
   props: {
     title: {
