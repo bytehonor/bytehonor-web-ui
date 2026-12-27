@@ -2,7 +2,7 @@
 
 `@bytehonor/web-ui`：Bytehonor 前端共享 UI 组件库（Vue 3 + Element Plus + Tailwind CSS 4）。
 
-当前处于 `0.1.x` 基础建设阶段，已迁移两个 web 应用共有的 `components/element` 基础组件，共 34 个。
+当前处于 `0.1.x` 基础建设阶段，已迁移两个 web 应用共有的 57 个组件：`components/element` 基础组件 34 个、`components/asset` 资产展示与选择组件 23 个。
 
 ## 环境要求
 
@@ -25,7 +25,11 @@ npm run build        # 构建 dist/index.js + dist/style.css + 类型声明
 src/
   components/
     element/          # 基础组件（Byte* / Layout* / Loader* / Sheet*）
+    asset/            # 资产展示与选择组件（Asset*）
     index.ts
+  utils/
+    format.ts         # UI 内部展示用日期格式化
+    messager.ts       # ElMessage 封装
   styles/
     index.css         # 设计 Token、共享工具类、Element Plus 必要样式入口
     element-icons/    # 旧 el-icon-* 字体兼容（过渡方案）
@@ -76,7 +80,7 @@ import '@bytehonor/web-ui/style.css'
 - 组件间依赖使用显式相对导入并本地 `components` 注册，不依赖应用侧全局注册。
 - 组件使用的 Element Plus 组件在组件内显式导入，其必要样式由库统一打进 `dist/style.css`；应用侧只需维护自己直接使用的 Element Plus 样式。
 - 样式使用 Tailwind 工具类，但库**不打包 preflight**，由宿主应用提供。
-- 涨跌/买卖方向色（`bullish*`、`bearish*`、`buy-*`、`sell-*`、`profit-*`、`loss-*`、`tracing-*`）在 gauss 与 planck 中语义相反，**没有放进公共 Token**，待后续以主题变量或 variant API 引入。
+- 涨跌/买卖方向色（`bullish*`、`bearish*`、`buy-*`、`sell-*`、`profit-*`、`loss-*`、`tracing-*`）在 gauss 与 planck 中语义相反，库内统一通过 CSS 变量实现：默认红涨绿跌，给根元素加 `.bh-theme-green-up` 可切换为绿涨红跌，也可直接覆盖 `--bh-up-*` / `--bh-down-*` 变量。
 
 ## 发布到 Nexus 私服
 
@@ -97,9 +101,20 @@ npm publish
 npm view @bytehonor/web-ui version --registry=http://<nexus-host>/repository/npm-hosted/
 ```
 
+## 主题切换
+
+```html
+<!-- 默认：红涨绿跌 -->
+<div class="bh-theme-green-up">
+  <!-- 绿涨红跌 -->
+</div>
+```
+
+- `AssetScaleCheckbox` / `AssetScaleSelector` 的 `options` 已改为可传入 prop，默认周期为日线、周线；需要 4 小时线的应用传入自己的选项即可。
+- `AssetScaleChooser` 内置 `4h/1d/1w` 选项，但只展示 `scales` prop 中列出的周期，gauss 的旧调用不受影响。
+
 ## 后续计划
 
-- 阶段 1：补齐基础组件单测，迁出 gauss / planck 内重复的 `components/element` 引用。
-- 阶段 2：抽取 `components/asset` 展示/选择类组件到二级入口 `@bytehonor/web-ui/asset`，并设计方向色主题 Token。
-- 阶段 3：搭建 `bytehonor-web-demo` 独立演示站，消费私服发布版本。
-- 后续：建立 `bytehonor-web-core`（请求封装、签名、Cookie、格式化等纯 JS/TS 能力）。
+- 阶段 1：gauss / planck 安装本包并替换本地重复组件。
+- 阶段 2：搭建 `bytehonor-web-demo` 独立演示站，消费私服发布版本。
+- 阶段 3：视私服就绪情况，让 UI 内部格式化函数复用 `@bytehonor/web-core`。

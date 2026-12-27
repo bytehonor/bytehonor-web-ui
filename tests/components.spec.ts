@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
-import ByteUI, { ByteButton, ByteCheckbox, LayoutCollapse } from '../src'
+import ByteUI, { AssetTouchContrast, AssetTradeSideTag, ByteButton, ByteCheckbox, LayoutCollapse } from '../src'
 
 describe('ByteButton', () => {
   it('renders slot content and emits click once', async () => {
@@ -44,5 +44,30 @@ describe('LayoutCollapse', () => {
     })
 
     expect(wrapper.find('.content').exists()).toBe(true)
+  })
+})
+
+describe('Asset components', () => {
+  it('renders directional class for trade side', () => {
+    const wrapper = mount(AssetTradeSideTag, { props: { side: 'buy' } })
+    expect(wrapper.find('span').classes()).toContain('buy-text-bg')
+  })
+
+  it('formats touch time without global properties', () => {
+    const wrapper = mount(AssetTouchContrast, {
+      props: {
+        contrast: {
+          touch_at: new Date(2026, 0, 2, 3, 4, 5).getTime(),
+          touch_price: 10,
+          mark_price: 11,
+          move: 1,
+          change: 1,
+          percent: 10,
+          duration: '1分钟',
+        },
+      },
+    })
+    expect(wrapper.text()).toContain('2026-01-02 03:04')
+    expect(wrapper.html()).toContain('profit-text')
   })
 })

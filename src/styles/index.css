@@ -159,6 +159,108 @@
   @apply border-l-4 border-slate-500;
 }
 
+/*
+  Directional (up/down) color theme.
+  gauss and planck use opposite color semantics, so components only reference
+  these variables. Override the variables or apply .bh-theme-red-up / .bh-theme-green-up
+  on a root element to switch the convention.
+*/
+:root,
+.bh-theme-red-up {
+  --bh-up-text: var(--color-rose-600);
+  --bh-up-text-strong: var(--color-rose-500);
+  --bh-up-bg: var(--color-rose-100);
+  --bh-up-bg-soft: var(--color-rose-50);
+  --bh-down-text: var(--color-green-600);
+  --bh-down-text-strong: var(--color-green-500);
+  --bh-down-bg: var(--color-green-100);
+  --bh-down-bg-soft: var(--color-green-50);
+}
+
+.bh-theme-green-up {
+  --bh-up-text: var(--color-green-600);
+  --bh-up-text-strong: var(--color-green-500);
+  --bh-up-bg: var(--color-green-100);
+  --bh-up-bg-soft: var(--color-green-50);
+  --bh-down-text: var(--color-rose-600);
+  --bh-down-text-strong: var(--color-rose-500);
+  --bh-down-bg: var(--color-rose-100);
+  --bh-down-bg-soft: var(--color-rose-50);
+}
+
+@source inline("bullish-text bullish-text-bg bullish-left-border bearish-text bearish-text-bg bearish-left-border buy-text buy-text-bg sell-text sell-text-bg profit-text profit-text-bg loss-text loss-text-bg tracing-text tracing-text-bg");
+
+@utility bullish-text {
+  color: var(--bh-up-text);
+}
+
+@utility bullish-text-bg {
+  color: var(--bh-up-text);
+  background-color: var(--bh-up-bg);
+}
+
+@utility bullish-left-border {
+  border-left: 4px solid var(--bh-up-text);
+}
+
+@utility bearish-text {
+  color: var(--bh-down-text);
+}
+
+@utility bearish-text-bg {
+  color: var(--bh-down-text);
+  background-color: var(--bh-down-bg);
+}
+
+@utility bearish-left-border {
+  border-left: 4px solid var(--bh-down-text);
+}
+
+@utility buy-text {
+  color: var(--bh-up-text-strong);
+}
+
+@utility buy-text-bg {
+  color: var(--bh-up-text-strong);
+  background-color: var(--bh-up-bg);
+}
+
+@utility sell-text {
+  color: var(--bh-down-text-strong);
+}
+
+@utility sell-text-bg {
+  color: var(--bh-down-text-strong);
+  background-color: var(--bh-down-bg);
+}
+
+@utility profit-text {
+  color: var(--bh-up-text);
+}
+
+@utility profit-text-bg {
+  color: var(--bh-up-text);
+  background-color: var(--bh-up-bg-soft);
+}
+
+@utility loss-text {
+  color: var(--bh-down-text);
+}
+
+@utility loss-text-bg {
+  color: var(--bh-down-text);
+  background-color: var(--bh-down-bg-soft);
+}
+
+@utility tracing-text {
+  color: var(--color-amber-500);
+}
+
+@utility tracing-text-bg {
+  color: var(--color-amber-500);
+  background-color: var(--color-amber-50);
+}
+
 @utility non-text {
   @apply text-slate-500;
 }

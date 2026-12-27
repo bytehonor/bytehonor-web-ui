@@ -3,6 +3,7 @@ import type { App, Plugin } from 'vue'
 import * as components from './components'
 
 export * from './components'
+export { messager } from './utils/messager'
 
 const install = (app: App) => {
   Object.values(components).forEach((component: any) => {

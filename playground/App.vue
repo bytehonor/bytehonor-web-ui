@@ -1,8 +1,13 @@
 <template>
-  <div class="mx-auto max-w-3xl px-4 py-8 text-left text-slate-700">
+  <div class="mx-auto max-w-3xl px-4 py-8 text-left text-slate-700" :class="theme === 'green' ? 'bh-theme-green-up' : ''">
     <header class="mb-6">
       <ByteTitle>bytehonor-web-ui</ByteTitle>
-      <ByteTitleRemark>@bytehonor/web-ui 0.1.0 · 基础组件本地预览</ByteTitleRemark>
+      <ByteTitleRemark>@bytehonor/web-ui 0.1.0 · 组件本地预览</ByteTitleRemark>
+      <div class="mt-3 flex items-center gap-2 text-xs text-slate-400">
+        <span>方向色主题：</span>
+        <ByteButton size="small" :type="theme === 'red' ? 'primary' : 'info'" @click="theme = 'red'">红涨绿跌</ByteButton>
+        <ByteButton size="small" :type="theme === 'green' ? 'primary' : 'info'" @click="theme = 'green'">绿涨红跌</ByteButton>
+      </div>
     </header>
 
     <section class="mb-8 space-y-4">
@@ -41,6 +46,32 @@
       <div class="text-xs text-slate-400">已选：{{ checked.join(', ') || '无' }}</div>
     </section>
 
+    <section class="mb-8 space-y-4">
+      <ByteTitleLeft>Asset 组件</ByteTitleLeft>
+      <AssetProfileHeader :item="{ name: '示例标的', symbol: 'DEMO' }" :side="side" />
+      <div class="flex items-center gap-3 text-xs">
+        <AssetTradeSideTag side="buy" />
+        <AssetTradeSideTag side="sell" />
+        <ByteButton size="small" @click="side = side === 'bullish' ? 'bearish' : 'bullish'">
+          切换方向
+        </ByteButton>
+      </div>
+      <AssetTouchContrast :contrast="{ touch_at: Date.now(), touch_price: 10, mark_price: 10.5, move: 1, change: 0.5, percent: 5, duration: '3分钟' }" />
+    </section>
+
+    <section class="mb-8 space-y-4">
+      <ByteTitleLeft>Asset 组件</ByteTitleLeft>
+      <AssetProfileHeader :item="{ name: '示例标的', symbol: 'DEMO' }" :side="side" />
+      <div class="flex items-center gap-3 text-xs">
+        <AssetTradeSideTag side="buy" />
+        <AssetTradeSideTag side="sell" />
+        <ByteButton size="small" @click="side = side === 'bullish' ? 'bearish' : 'bullish'">
+          切换方向
+        </ByteButton>
+      </div>
+      <AssetTouchContrast :contrast="{ touch_at: Date.now(), touch_price: 10, mark_price: 10.5, move: 1, change: 0.5, percent: 5, duration: '3分钟' }" />
+    </section>
+
     <section class="mb-8 space-y-3">
       <ByteTitleLeft>LoaderSmooth</ByteTitleLeft>
       <div class="flex items-center gap-3">
@@ -61,6 +92,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import {
+  AssetProfileHeader,
+  AssetTouchContrast,
+  AssetTradeSideTag,
   ByteButton,
   ByteCheckbox,
   ByteSelector,
@@ -76,6 +110,8 @@ const showCollapse = ref(false)
 const selected = ref('')
 const checked = ref<string[]>(['a'])
 const loading = ref(true)
+const theme = ref<'red' | 'green'>('red')
+const side = ref<'bullish' | 'bearish'>('bullish')
 
 const options = [
   { key: 'a', label: '选项 A' },
