@@ -1,0 +1,180 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./element-icons/icon.css";
+
+/*
+  Keep border default compatible with the apps' Tailwind v4 setup.
+  The library does not ship Tailwind preflight; the host applications own it.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+/*
+  Shared neutral utilities extracted from gauss/planck.
+  Directional tokens (bullish/bearish/buy/sell/profit/loss/tracing) are
+  intentionally NOT defined here: gauss and planck use opposite color semantics.
+  They will be introduced later via a theme/variant API.
+*/
+
+@utility signal-action-container {
+  @apply border border-sky-50 shadow-lg shadow-sky-100 rounded-sm active:bg-sky-50;
+}
+
+@utility text-primary-clickable {
+  @apply text-sky-400 active:text-sky-600;
+}
+
+@utility text-danger-clickable {
+  @apply text-rose-400 active:text-rose-600;
+}
+
+@utility text-success-clickable {
+  @apply text-emerald-500 active:text-emerald-600;
+}
+
+@utility text-warning-clickable {
+  @apply text-yellow-500 active:text-yellow-600;
+}
+
+@utility text-info-clickable {
+  @apply text-gray-500 active:text-gray-600;
+}
+
+@utility bg-primary-clickable {
+  @apply bg-sky-400 active:bg-sky-500;
+}
+
+@utility bg-danger-clickable {
+  @apply bg-rose-400 active:bg-rose-500;
+}
+
+@utility bg-success-clickable {
+  @apply bg-emerald-400 active:bg-emerald-500;
+}
+
+@utility bg-warning-clickable {
+  @apply bg-yellow-400 active:bg-yellow-500;
+}
+
+@utility bg-info-clickable {
+  @apply bg-gray-400 active:bg-gray-500;
+}
+
+@utility icon-primary-clickable {
+  @apply pb-1 px-4 text-lg font-medium text-sky-400 active:text-sky-600;
+}
+
+@utility selector-option-container {
+  @apply py-2 text-left rounded-xs bg-slate-50;
+}
+
+@utility selector-option-item {
+  @apply p-1 font-medium rounded-xs truncate;
+}
+
+@utility checkbox-option-container {
+  @apply py-2 text-left rounded-xs bg-slate-50;
+}
+
+@utility checkbox-option-item {
+  @apply p-1 font-medium rounded-xs truncate;
+}
+
+@utility form-px-outter {
+  @apply px-2;
+}
+
+@utility form-px-inner {
+  @apply px-2;
+}
+
+@utility help-title {
+  @apply py-4 text-base font-medium text-amber-600;
+}
+
+@utility help-container-amber {
+  @apply rounded-sm bg-amber-50;
+}
+
+@utility help-container-slate {
+  @apply rounded-sm bg-slate-50;
+}
+
+@utility help-list {
+  @apply p-4 text-sm text-left space-y-3 text-slate-600;
+}
+
+@utility menu-grid-container {
+  @apply grid grid-cols-2 gap-2 px-2 pt-2 pb-16;
+}
+
+@utility menu-grid-item {
+  @apply shadow-lg rounded-sm py-2 active:bg-slate-50;
+}
+
+@utility menu-grid-item-title {
+  @apply text-base text-slate-700 font-semibold py-4;
+}
+
+@utility menu-grid-item-tip {
+  @apply text-sm text-slate-500;
+}
+
+@utility list-grid-container {
+  @apply grid grid-cols-2 gap-2 p-2;
+}
+
+@utility list-grid-item {
+  @apply p-2;
+}
+
+@utility list-row-container {
+  @apply p-2;
+}
+
+@utility list-row-item {
+  @apply p-2;
+}
+
+@utility p-inner {
+  @apply p-2;
+}
+
+@utility px-block {
+  @apply px-4;
+}
+
+@utility px-inner {
+  @apply px-2;
+}
+
+@utility slate-left-border {
+  @apply border-l-4 border-slate-500;
+}
+
+@utility non-text {
+  @apply text-slate-500;
+}
+
+@utility non-text-bg {
+  @apply text-slate-500 bg-slate-100;
+}
+
+@utility input-border-bottom-sky {
+  @apply w-full rounded-none border-b-2 border-sky-400 focus:outline-hidden focus:border-b-2 focus:border-sky-400;
+}
+
+@utility input-border-bottom-sky-bg {
+  @apply w-full rounded-none bg-sky-50 border-b-2 border-sky-400 focus:outline-hidden focus:border-b-2 focus:border-sky-400;
+}
+
+@utility input-border-full-sky-focus {
+  @apply w-full text-center rounded-sm border focus:outline-hidden focus:border focus:border-sky-400;
+}

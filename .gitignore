@@ -1,0 +1,19 @@
+.DS_Store
+node_modules
+dist
+coverage
+*.log
+*.tsbuildinfo
+
+# local env files
+.env
+.env.*
+!.env.example
+
+# npm auth (never commit)
+.npmrc
+
+# editor directories
+.idea
+.vscode
+*.sw?
