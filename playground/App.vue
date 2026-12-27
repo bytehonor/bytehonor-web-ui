@@ -2,7 +2,7 @@
   <div class="mx-auto max-w-3xl px-4 py-8 text-left text-slate-700" :class="theme === 'green' ? 'bh-theme-green-up' : ''">
     <header class="mb-6">
       <ByteTitle>bytehonor-web-ui</ByteTitle>
-      <ByteTitleRemark>@bytehonor/web-ui 0.1.0 · 组件本地预览</ByteTitleRemark>
+      <ByteTitleRemark>@bytehonor/web-ui 0.2.0 · 组件本地预览</ByteTitleRemark>
       <div class="mt-3 flex items-center gap-2 text-xs text-slate-400">
         <span>方向色主题：</span>
         <ByteButton size="small" :type="theme === 'red' ? 'primary' : 'info'" @click="theme = 'red'">红涨绿跌</ByteButton>
