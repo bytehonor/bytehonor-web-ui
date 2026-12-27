@@ -84,7 +84,7 @@ import '@bytehonor/web-ui/style.css'
 
 ## 发布到 Nexus 私服
 
-> Nexus 配置完成后启用。约定仓库：`http://<nexus-host>/repository/npm-hosted/`，包名 scope 为 `@bytehonor`。
+> 私服 Nexus 地址：`https://maven.huajietaojin.cn/repository/npm-hosted/`，包名 scope 为 `@bytehonor`（匿名可读，发布需要 npm-publisher 凭据）。
 
 1. 复制 `.npmrc.example` 为 `.npmrc`（或配置用户级 `~/.npmrc`），替换 Nexus 地址；发布 token 通过环境变量提供，不提交到仓库。
 2. 确认当前版本并构建：
@@ -98,7 +98,7 @@ npm publish
 3. 发布前建议先用 `npm pack --dry-run` 检查产物文件列表；发布后可在临时目录验证安装：
 
 ```bash
-npm view @bytehonor/web-ui version --registry=http://<nexus-host>/repository/npm-hosted/
+npm view @bytehonor/web-ui version --registry=https://maven.huajietaojin.cn/repository/npm-hosted/
 ```
 
 ## 主题切换
