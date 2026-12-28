@@ -129,6 +129,6 @@ npm view @bytehonor/web-ui version --registry=https://maven.huajietaojin.cn/repo
 
 ## 后续计划
 
-- 已完成：`gauss-web-app`、`planck-web-app` 已接入本包并移除本地重复组件；`bytehonor-web-demo` 演示站已消费私服版本。
+- 已完成：`gauss-hedge-web`、`planck-hedge-web` 已接入本包并移除本地重复组件；`bytehonor-web-demo` 演示站已消费私服版本。
 - 待办：让 UI 内部格式化函数复用 `@bytehonor/web-core`（涉及 `AssetTouchContrast`，后续版本升级）。
 - 待办：补充 CI 自动发布到 Nexus 的 workflow（当前为本地手动 `npm publish`）。
